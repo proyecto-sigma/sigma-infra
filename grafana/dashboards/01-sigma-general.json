@@ -123,7 +123,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT $__timeGroupAlias(ts, $__interval), node_id, AVG(pm2_5) AS \"PM2.5\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND pm2_5 IS NOT NULL\nGROUP BY 1, 2 ORDER BY 1;",
+          "rawSql": "SELECT $__timeGroupAlias(ts, $__interval), node_id, AVG(pm2_5) AS \"PM2.5\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND sen65_status = 0 AND pm2_5 IS NOT NULL\nGROUP BY 1, 2 ORDER BY 1;",
           "refId": "A"
         }
       ],
@@ -202,7 +202,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT $__timeGroupAlias(ts, $__interval), node_id, AVG(pm10_0) AS \"PM10\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND pm10_0 IS NOT NULL\nGROUP BY 1, 2 ORDER BY 1;",
+          "rawSql": "SELECT $__timeGroupAlias(ts, $__interval), node_id, AVG(pm10_0) AS \"PM10\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND sen65_status = 0 AND pm10_0 IS NOT NULL\nGROUP BY 1, 2 ORDER BY 1;",
           "refId": "A"
         }
       ],
@@ -734,7 +734,7 @@
               "type": "linear"
             },
             "showPoints": "auto",
-            "spanNulls": true,
+            "spanNulls": false,
             "stacking": {
               "group": "A",
               "mode": "none"
@@ -802,7 +802,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id,\n  AVG(pm2_5) AS \"PM2.5\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND pm2_5 IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id,\n  AVG(pm2_5) AS \"PM2.5\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND sen65_status = 0 AND pm2_5 IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         }
       ],
@@ -843,7 +843,7 @@
               "type": "linear"
             },
             "showPoints": "auto",
-            "spanNulls": true,
+            "spanNulls": false,
             "stacking": {
               "group": "A",
               "mode": "none"
@@ -907,7 +907,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id,\n  AVG(pm10_0) AS \"PM10\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND pm10_0 IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id,\n  AVG(pm10_0) AS \"PM10\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND sen65_status = 0 AND pm10_0 IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         }
       ],
@@ -948,7 +948,7 @@
               "type": "linear"
             },
             "showPoints": "auto",
-            "spanNulls": true,
+            "spanNulls": false,
             "stacking": {
               "group": "A",
               "mode": "none"
@@ -1004,7 +1004,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id || ' · VOC' AS metric,\n  AVG(voc_index) AS value\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND voc_index IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id || ' · VOC' AS metric,\n  AVG(voc_index) AS value\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND sen65_status = 0 AND voc_index IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         },
         {
@@ -1015,7 +1015,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id || ' · NOx' AS metric,\n  AVG(nox_index) AS value\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND nox_index IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id || ' · NOx' AS metric,\n  AVG(nox_index) AS value\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND sen65_status = 0 AND nox_index IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "B"
         }
       ],
@@ -1056,7 +1056,7 @@
               "type": "linear"
             },
             "showPoints": "auto",
-            "spanNulls": true,
+            "spanNulls": false,
             "stacking": {
               "group": "A",
               "mode": "none"
@@ -1112,7 +1112,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id || ' · NO₂' AS metric,\n  AVG(no2_ppm) AS value\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND no2_ppm IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id || ' · NO₂' AS metric,\n  AVG(no2_ppm) AS value\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND spec_valido IS TRUE AND no2_ppm IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         },
         {
@@ -1123,7 +1123,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id || ' · CO' AS metric,\n  AVG(co_ppm) AS value\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND co_ppm IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id || ' · CO' AS metric,\n  AVG(co_ppm) AS value\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND spec_valido IS TRUE AND co_ppm IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "B"
         }
       ],
@@ -1177,7 +1177,7 @@
               "type": "linear"
             },
             "showPoints": "auto",
-            "spanNulls": true,
+            "spanNulls": false,
             "stacking": {
               "group": "A",
               "mode": "none"
@@ -1274,7 +1274,7 @@
               "type": "linear"
             },
             "showPoints": "auto",
-            "spanNulls": true,
+            "spanNulls": false,
             "stacking": {
               "group": "A",
               "mode": "none"
@@ -1350,7 +1350,7 @@
         "type": "grafana-postgresql-datasource",
         "uid": "sigma-timescaledb"
       },
-      "description": "Último registro consolidado recibido de cada nodo activo.",
+      "description": "Último registro consolidado recibido de cada nodo activo. Oculta valores SPEC si spec_valido no es TRUE y valores SEN65 (PM/VOC) si sen65_status ≠ 0.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1618,7 +1618,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT DISTINCT ON (n.node_id)\n  n.node_id AS \"Nodo\",\n  n.centro_educativo AS \"Centro\",\n  t.ts AS \"Último envío\",\n  t.pm2_5 AS \"PM2.5 (µg/m³)\",\n  t.pm10_0 AS \"PM10 (µg/m³)\",\n  t.no2_ppm AS \"NO₂ (ppm)\",\n  t.co_ppm AS \"CO (ppm)\",\n  t.voc_index AS \"VOC Index\",\n  t.temperatura AS \"Temp (°C)\",\n  t.humedad AS \"Humedad (%)\",\n  t.ruido_db AS \"Ruido (dB)\",\n  t.uv_index AS \"UV\"\nFROM nodos n\nLEFT JOIN telemetria t ON t.node_id = n.node_id\nWHERE n.node_id IN (${node_id:singlequote})\nORDER BY n.node_id, t.ts DESC;",
+          "rawSql": "SELECT DISTINCT ON (n.node_id)\n  n.node_id AS \"Nodo\",\n  n.centro_educativo AS \"Centro\",\n  t.ts AS \"Último envío\",\n  CASE WHEN t.sen65_status = 0 THEN t.pm2_5 END AS \"PM2.5 (µg/m³)\",\n  CASE WHEN t.sen65_status = 0 THEN t.pm10_0 END AS \"PM10 (µg/m³)\",\n  CASE WHEN t.spec_valido IS TRUE THEN t.no2_ppm END AS \"NO₂ (ppm)\",\n  CASE WHEN t.spec_valido IS TRUE THEN t.co_ppm END AS \"CO (ppm)\",\n  CASE WHEN t.sen65_status = 0 THEN t.voc_index END AS \"VOC Index\",\n  t.temperatura AS \"Temp (°C)\",\n  t.humedad AS \"Humedad (%)\",\n  t.ruido_db AS \"Ruido (dB)\",\n  t.uv_index AS \"UV\"\nFROM nodos n\nLEFT JOIN telemetria t ON t.node_id = n.node_id\nWHERE n.node_id IN (${node_id:singlequote})\nORDER BY n.node_id, t.ts DESC NULLS LAST;",
           "refId": "A"
         }
       ],
@@ -1686,6 +1686,6 @@
   "timezone": "Europe/Madrid",
   "title": "SIGMA · 01 Resumen General y Calidad Ambiental",
   "uid": "sigma-general-v1",
-  "version": 1,
+  "version": 2,
   "weekStart": "monday"
 }

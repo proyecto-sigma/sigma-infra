@@ -742,7 +742,7 @@
               "type": "linear"
             },
             "showPoints": "auto",
-            "spanNulls": true,
+            "spanNulls": false,
             "stacking": {
               "group": "A",
               "mode": "none"
@@ -823,7 +823,7 @@
         "type": "grafana-postgresql-datasource",
         "uid": "sigma-timescaledb"
       },
-      "description": "",
+      "description": "Tramas con flags de error hardware en SEN65 (sen65_status <> 0). Estas tramas se excluyen de las medias y gráficas ambientales.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -924,7 +924,7 @@
         "type": "grafana-postgresql-datasource",
         "uid": "sigma-timescaledb"
       },
-      "description": "",
+      "description": "Porcentaje de tramas con lectura no nula y válida por variable (sen65_status = 0 para PM, VOC y NOx; spec_valido = TRUE para CO, NO₂ y VSC).",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1323,11 +1323,11 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  node_id AS \"Nodo\",\n  COUNT(*)::int AS \"Total\",\n  ROUND(100.0 * COUNT(pm2_5) / NULLIF(COUNT(*), 0), 1) AS \"% PM\",\n  ROUND(100.0 * COUNT(voc_index) / NULLIF(COUNT(*), 0), 1) AS \"% VOC\",\n  ROUND(100.0 * COUNT(nox_index) / NULLIF(COUNT(*), 0), 1) AS \"% NOx\",\n  ROUND(100.0 * COUNT(co_ppm) / NULLIF(COUNT(*), 0), 1) AS \"% CO\",\n  ROUND(100.0 * COUNT(no2_ppm) / NULLIF(COUNT(*), 0), 1) AS \"% NO₂\",\n  ROUND(100.0 * COUNT(vsc_ppm) / NULLIF(COUNT(*), 0), 1) AS \"% VSC\",\n  ROUND(100.0 * COUNT(ruido_db) / NULLIF(COUNT(*), 0), 1) AS \"% Ruido\",\n  ROUND(100.0 * COUNT(uv_index) / NULLIF(COUNT(*), 0), 1) AS \"% UV\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote})\nGROUP BY node_id\nORDER BY node_id;",
+          "rawSql": "SELECT\n  node_id AS \"Nodo\",\n  COUNT(*)::int AS \"Total\",\n  ROUND(100.0 * COUNT(pm2_5) FILTER (WHERE sen65_status = 0) / NULLIF(COUNT(*), 0), 1) AS \"% PM\",\n  ROUND(100.0 * COUNT(voc_index) FILTER (WHERE sen65_status = 0) / NULLIF(COUNT(*), 0), 1) AS \"% VOC\",\n  ROUND(100.0 * COUNT(nox_index) FILTER (WHERE sen65_status = 0) / NULLIF(COUNT(*), 0), 1) AS \"% NOx\",\n  ROUND(100.0 * COUNT(co_ppm) FILTER (WHERE spec_valido IS TRUE) / NULLIF(COUNT(*), 0), 1) AS \"% CO\",\n  ROUND(100.0 * COUNT(no2_ppm) FILTER (WHERE spec_valido IS TRUE) / NULLIF(COUNT(*), 0), 1) AS \"% NO₂\",\n  ROUND(100.0 * COUNT(vsc_ppm) FILTER (WHERE spec_valido IS TRUE) / NULLIF(COUNT(*), 0), 1) AS \"% VSC\",\n  ROUND(100.0 * COUNT(ruido_db) / NULLIF(COUNT(*), 0), 1) AS \"% Ruido\",\n  ROUND(100.0 * COUNT(uv_index) / NULLIF(COUNT(*), 0), 1) AS \"% UV\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote})\nGROUP BY node_id\nORDER BY node_id;",
           "refId": "A"
         }
       ],
-      "title": "Disponibilidad de Variables por Nodo (% No Nulo)",
+      "title": "Disponibilidad de Variables Válidas por Nodo (%)",
       "type": "table"
     }
   ],
@@ -1391,6 +1391,6 @@
   "timezone": "Europe/Madrid",
   "title": "SIGMA · 04 Estado Operativo y Salud de la Flota",
   "uid": "sigma-flota-v1",
-  "version": 1,
+  "version": 2,
   "weekStart": "monday"
 }
