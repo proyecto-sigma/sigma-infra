@@ -182,7 +182,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT COUNT(DISTINCT node_id)::int AS value\nFROM telemetria\nWHERE time >= NOW() - INTERVAL '1 hour' AND node_id IN (${node_id:singlequote});",
+          "rawSql": "SELECT COUNT(DISTINCT node_id)::int AS value\nFROM telemetria\nWHERE ts >= NOW() - INTERVAL '1 hour' AND node_id IN (${node_id:singlequote});",
           "refId": "A"
         }
       ],
@@ -249,7 +249,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT COUNT(*)::int AS value\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote});",
+          "rawSql": "SELECT COUNT(*)::int AS value\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote});",
           "refId": "A"
         }
       ],
@@ -324,7 +324,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE sen65_status = 0) / NULLIF(COUNT(*), 0), 1) AS value\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote});",
+          "rawSql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE sen65_status = 0) / NULLIF(COUNT(*), 0), 1) AS value\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote});",
           "refId": "A"
         }
       ],
@@ -399,7 +399,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE spec_valido IS TRUE) / NULLIF(COUNT(*), 0), 1) AS value\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote});",
+          "rawSql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE spec_valido IS TRUE) / NULLIF(COUNT(*), 0), 1) AS value\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote});",
           "refId": "A"
         }
       ],
@@ -591,7 +591,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  n.node_id AS \"Nodo\",\n  n.centro_educativo AS \"Centro\",\n  u.time AS \"Último envío\",\n  ROUND(EXTRACT(EPOCH FROM (NOW() - u.time)) / 60.0, 1) AS \"Antigüedad (min)\",\n  u.ciclo AS \"Último ciclo\",\n  u.sen65_status AS \"SEN65 Status\",\n  u.spec_valido AS \"SPEC Válido\",\n  COALESCE(c.lecturas_24h, 0) AS \"Lecturas (24h)\"\nFROM nodos n\nLEFT JOIN LATERAL (\n  SELECT time, ciclo, sen65_status, spec_valido\n  FROM telemetria t\n  WHERE t.node_id = n.node_id\n  ORDER BY t.time DESC\n  LIMIT 1\n) u ON TRUE\nLEFT JOIN LATERAL (\n  SELECT COUNT(*)::int AS lecturas_24h\n  FROM telemetria t\n  WHERE t.node_id = n.node_id AND t.time >= NOW() - INTERVAL '24 hours'\n) c ON TRUE\nWHERE n.node_id IN (${node_id:singlequote})\nORDER BY n.node_id;",
+          "rawSql": "SELECT\n  n.node_id AS \"Nodo\",\n  n.centro_educativo AS \"Centro\",\n  u.ts AS \"Último envío\",\n  ROUND(EXTRACT(EPOCH FROM (NOW() - u.ts)) / 60.0, 1) AS \"Antigüedad (min)\",\n  u.ciclo AS \"Último ciclo\",\n  u.sen65_status AS \"SEN65 Status\",\n  u.spec_valido AS \"SPEC Válido\",\n  COALESCE(c.lecturas_24h, 0) AS \"Lecturas (24h)\"\nFROM nodos n\nLEFT JOIN LATERAL (\n  SELECT ts, ciclo, sen65_status, spec_valido\n  FROM telemetria t\n  WHERE t.node_id = n.node_id\n  ORDER BY t.ts DESC\n  LIMIT 1\n) u ON TRUE\nLEFT JOIN LATERAL (\n  SELECT COUNT(*)::int AS lecturas_24h\n  FROM telemetria t\n  WHERE t.node_id = n.node_id AND t.ts >= NOW() - INTERVAL '24 hours'\n) c ON TRUE\nWHERE n.node_id IN (${node_id:singlequote})\nORDER BY n.node_id;",
           "refId": "A"
         }
       ],
@@ -701,7 +701,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(time, $__interval),\n  node_id,\n  COUNT(*) AS \"Tramas\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote})\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id,\n  COUNT(*) AS \"Tramas\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote})\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         }
       ],
@@ -798,7 +798,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(time, $__interval),\n  node_id,\n  MAX(ciclo) AS \"Ciclo\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND ciclo IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id,\n  MAX(ciclo) AS \"Ciclo\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND ciclo IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         }
       ],
@@ -912,7 +912,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(time, $__interval),\n  node_id,\n  COUNT(*) FILTER (WHERE sen65_status <> 0) AS \"Errores SEN65\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote})\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id,\n  COUNT(*) FILTER (WHERE sen65_status <> 0) AS \"Errores SEN65\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote})\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         }
       ],
@@ -1323,7 +1323,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  node_id AS \"Nodo\",\n  COUNT(*)::int AS \"Total\",\n  ROUND(100.0 * COUNT(pm2_5) / NULLIF(COUNT(*), 0), 1) AS \"% PM\",\n  ROUND(100.0 * COUNT(voc_index) / NULLIF(COUNT(*), 0), 1) AS \"% VOC\",\n  ROUND(100.0 * COUNT(nox_index) / NULLIF(COUNT(*), 0), 1) AS \"% NOx\",\n  ROUND(100.0 * COUNT(co_ppm) / NULLIF(COUNT(*), 0), 1) AS \"% CO\",\n  ROUND(100.0 * COUNT(no2_ppm) / NULLIF(COUNT(*), 0), 1) AS \"% NO₂\",\n  ROUND(100.0 * COUNT(vsc_ppm) / NULLIF(COUNT(*), 0), 1) AS \"% VSC\",\n  ROUND(100.0 * COUNT(ruido_db) / NULLIF(COUNT(*), 0), 1) AS \"% Ruido\",\n  ROUND(100.0 * COUNT(uv_index) / NULLIF(COUNT(*), 0), 1) AS \"% UV\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote})\nGROUP BY node_id\nORDER BY node_id;",
+          "rawSql": "SELECT\n  node_id AS \"Nodo\",\n  COUNT(*)::int AS \"Total\",\n  ROUND(100.0 * COUNT(pm2_5) / NULLIF(COUNT(*), 0), 1) AS \"% PM\",\n  ROUND(100.0 * COUNT(voc_index) / NULLIF(COUNT(*), 0), 1) AS \"% VOC\",\n  ROUND(100.0 * COUNT(nox_index) / NULLIF(COUNT(*), 0), 1) AS \"% NOx\",\n  ROUND(100.0 * COUNT(co_ppm) / NULLIF(COUNT(*), 0), 1) AS \"% CO\",\n  ROUND(100.0 * COUNT(no2_ppm) / NULLIF(COUNT(*), 0), 1) AS \"% NO₂\",\n  ROUND(100.0 * COUNT(vsc_ppm) / NULLIF(COUNT(*), 0), 1) AS \"% VSC\",\n  ROUND(100.0 * COUNT(ruido_db) / NULLIF(COUNT(*), 0), 1) AS \"% Ruido\",\n  ROUND(100.0 * COUNT(uv_index) / NULLIF(COUNT(*), 0), 1) AS \"% UV\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote})\nGROUP BY node_id\nORDER BY node_id;",
           "refId": "A"
         }
       ],

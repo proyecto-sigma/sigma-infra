@@ -119,7 +119,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT MIN(temperatura) AS value FROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND temperatura IS NOT NULL;",
+          "rawSql": "SELECT MIN(temperatura) AS value FROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND temperatura IS NOT NULL;",
           "refId": "A"
         }
       ],
@@ -198,7 +198,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT AVG(temperatura) AS value FROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND temperatura IS NOT NULL;",
+          "rawSql": "SELECT AVG(temperatura) AS value FROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND temperatura IS NOT NULL;",
           "refId": "A"
         }
       ],
@@ -277,7 +277,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT MAX(temperatura) AS value FROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND temperatura IS NOT NULL;",
+          "rawSql": "SELECT MAX(temperatura) AS value FROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND temperatura IS NOT NULL;",
           "refId": "A"
         }
       ],
@@ -356,7 +356,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT AVG(humedad) AS value FROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND humedad IS NOT NULL;",
+          "rawSql": "SELECT AVG(humedad) AS value FROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND humedad IS NOT NULL;",
           "refId": "A"
         }
       ],
@@ -423,7 +423,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT AVG(presion) AS value FROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND presion IS NOT NULL;",
+          "rawSql": "SELECT AVG(presion) AS value FROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND presion IS NOT NULL;",
           "refId": "A"
         }
       ],
@@ -502,7 +502,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT MAX(ruido_db) AS value FROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND ruido_db IS NOT NULL;",
+          "rawSql": "SELECT MAX(ruido_db) AS value FROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND ruido_db IS NOT NULL;",
           "refId": "A"
         }
       ],
@@ -624,7 +624,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(time, $__interval),\n  node_id,\n  AVG(temperatura) AS \"Temp\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND temperatura IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id,\n  AVG(temperatura) AS \"Temp\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND temperatura IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         }
       ],
@@ -723,7 +723,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(time, $__interval),\n  node_id,\n  AVG(humedad) AS \"Humedad\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND humedad IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id,\n  AVG(humedad) AS \"Humedad\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND humedad IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         }
       ],
@@ -820,7 +820,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(time, $__interval),\n  node_id,\n  AVG(presion) AS \"Presión\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND presion IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id,\n  AVG(presion) AS \"Presión\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND presion IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         }
       ],
@@ -933,7 +933,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(time, $__interval),\n  node_id,\n  AVG(uv_index) AS \"UV\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND uv_index IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id,\n  AVG(uv_index) AS \"UV\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND uv_index IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         }
       ],
@@ -1055,7 +1055,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(time, $__interval),\n  node_id,\n  AVG(ruido_db) AS \"Ruido\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND ruido_db IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id,\n  AVG(ruido_db) AS \"Ruido\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND ruido_db IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         }
       ],
@@ -1141,7 +1141,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  node_id,\n  ROUND(AVG(ruido_db)::numeric, 1) AS \"Ruido Medio (dB)\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND ruido_db IS NOT NULL\nGROUP BY node_id\nORDER BY AVG(ruido_db) DESC;",
+          "rawSql": "SELECT\n  node_id,\n  ROUND(AVG(ruido_db)::numeric, 1) AS \"Ruido Medio (dB)\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND ruido_db IS NOT NULL\nGROUP BY node_id\nORDER BY AVG(ruido_db) DESC;",
           "refId": "A"
         }
       ],
@@ -1233,7 +1233,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  LPAD(EXTRACT(HOUR FROM (time AT TIME ZONE 'Europe/Madrid'))::int::text, 2, '0') || 'h' AS hora,\n  ROUND(AVG(temperatura)::numeric, 1) AS \"Temp Media (°C)\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND temperatura IS NOT NULL\nGROUP BY 1\nORDER BY 1;",
+          "rawSql": "SELECT\n  LPAD(EXTRACT(HOUR FROM (ts AT TIME ZONE 'Europe/Madrid'))::int::text, 2, '0') || 'h' AS hora,\n  ROUND(AVG(temperatura)::numeric, 1) AS \"Temp Media (°C)\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND temperatura IS NOT NULL\nGROUP BY 1\nORDER BY 1;",
           "refId": "A"
         }
       ],
@@ -1325,7 +1325,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  LPAD(EXTRACT(HOUR FROM (time AT TIME ZONE 'Europe/Madrid'))::int::text, 2, '0') || 'h' AS hora,\n  ROUND(AVG(ruido_db)::numeric, 1) AS \"Ruido Medio (dB)\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND ruido_db IS NOT NULL\nGROUP BY 1\nORDER BY 1;",
+          "rawSql": "SELECT\n  LPAD(EXTRACT(HOUR FROM (ts AT TIME ZONE 'Europe/Madrid'))::int::text, 2, '0') || 'h' AS hora,\n  ROUND(AVG(ruido_db)::numeric, 1) AS \"Ruido Medio (dB)\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND ruido_db IS NOT NULL\nGROUP BY 1\nORDER BY 1;",
           "refId": "A"
         }
       ],

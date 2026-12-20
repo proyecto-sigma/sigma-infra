@@ -123,7 +123,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT time, AVG(pm2_5) AS \"PM2.5\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND pm2_5 IS NOT NULL\nGROUP BY time ORDER BY time;",
+          "rawSql": "SELECT ts, AVG(pm2_5) AS \"PM2.5\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND pm2_5 IS NOT NULL\nGROUP BY ts ORDER BY ts;",
           "refId": "A"
         }
       ],
@@ -202,7 +202,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT time, AVG(pm10_0) AS \"PM10\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND pm10_0 IS NOT NULL\nGROUP BY time ORDER BY time;",
+          "rawSql": "SELECT ts, AVG(pm10_0) AS \"PM10\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND pm10_0 IS NOT NULL\nGROUP BY ts ORDER BY ts;",
           "refId": "A"
         }
       ],
@@ -281,7 +281,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT time, AVG(no2_ppm) AS \"NO2\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND no2_ppm IS NOT NULL\nGROUP BY time ORDER BY time;",
+          "rawSql": "SELECT ts, AVG(no2_ppm) AS \"NO2\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND no2_ppm IS NOT NULL\nGROUP BY ts ORDER BY ts;",
           "refId": "A"
         }
       ],
@@ -360,7 +360,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT time, AVG(co_ppm) AS \"CO\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND co_ppm IS NOT NULL\nGROUP BY time ORDER BY time;",
+          "rawSql": "SELECT ts, AVG(co_ppm) AS \"CO\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND co_ppm IS NOT NULL\nGROUP BY ts ORDER BY ts;",
           "refId": "A"
         }
       ],
@@ -439,7 +439,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT time, AVG(temperatura) AS \"Temp\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND temperatura IS NOT NULL\nGROUP BY time ORDER BY time;",
+          "rawSql": "SELECT ts, AVG(temperatura) AS \"Temp\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND temperatura IS NOT NULL\nGROUP BY ts ORDER BY ts;",
           "refId": "A"
         }
       ],
@@ -518,7 +518,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT time, AVG(humedad) AS \"Humedad\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND humedad IS NOT NULL\nGROUP BY time ORDER BY time;",
+          "rawSql": "SELECT ts, AVG(humedad) AS \"Humedad\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND humedad IS NOT NULL\nGROUP BY ts ORDER BY ts;",
           "refId": "A"
         }
       ],
@@ -597,7 +597,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT time, AVG(ruido_db) AS \"Ruido\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND ruido_db IS NOT NULL\nGROUP BY time ORDER BY time;",
+          "rawSql": "SELECT ts, AVG(ruido_db) AS \"Ruido\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND ruido_db IS NOT NULL\nGROUP BY ts ORDER BY ts;",
           "refId": "A"
         }
       ],
@@ -680,7 +680,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT time, AVG(uv_index) AS \"UV\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND uv_index IS NOT NULL\nGROUP BY time ORDER BY time;",
+          "rawSql": "SELECT ts, AVG(uv_index) AS \"UV\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND uv_index IS NOT NULL\nGROUP BY ts ORDER BY ts;",
           "refId": "A"
         }
       ],
@@ -802,7 +802,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(time, $__interval),\n  node_id,\n  AVG(pm2_5) AS \"PM2.5\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND pm2_5 IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id,\n  AVG(pm2_5) AS \"PM2.5\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND pm2_5 IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         }
       ],
@@ -907,7 +907,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(time, $__interval),\n  node_id,\n  AVG(pm10_0) AS \"PM10\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND pm10_0 IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id,\n  AVG(pm10_0) AS \"PM10\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND pm10_0 IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         }
       ],
@@ -1004,7 +1004,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(time, $__interval),\n  node_id || ' · VOC' AS metric,\n  AVG(voc_index) AS value\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND voc_index IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id || ' · VOC' AS metric,\n  AVG(voc_index) AS value\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND voc_index IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         },
         {
@@ -1015,7 +1015,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(time, $__interval),\n  node_id || ' · NOx' AS metric,\n  AVG(nox_index) AS value\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND nox_index IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id || ' · NOx' AS metric,\n  AVG(nox_index) AS value\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND nox_index IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "B"
         }
       ],
@@ -1112,7 +1112,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(time, $__interval),\n  node_id || ' · NO₂' AS metric,\n  AVG(no2_ppm) AS value\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND no2_ppm IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id || ' · NO₂' AS metric,\n  AVG(no2_ppm) AS value\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND no2_ppm IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         },
         {
@@ -1123,7 +1123,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(time, $__interval),\n  node_id || ' · CO' AS metric,\n  AVG(co_ppm) AS value\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND co_ppm IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id || ' · CO' AS metric,\n  AVG(co_ppm) AS value\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND co_ppm IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "B"
         }
       ],
@@ -1233,7 +1233,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(time, $__interval),\n  node_id,\n  AVG(temperatura) AS \"Temperatura\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND temperatura IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id,\n  AVG(temperatura) AS \"Temperatura\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND temperatura IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         }
       ],
@@ -1338,7 +1338,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  $__timeGroupAlias(time, $__interval),\n  node_id,\n  AVG(ruido_db) AS \"Ruido\"\nFROM telemetria\nWHERE $__timeFilter(time) AND node_id IN (${node_id:singlequote}) AND ruido_db IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
+          "rawSql": "SELECT\n  $__timeGroupAlias(ts, $__interval),\n  node_id,\n  AVG(ruido_db) AS \"Ruido\"\nFROM telemetria\nWHERE $__timeFilter(ts) AND node_id IN (${node_id:singlequote}) AND ruido_db IS NOT NULL\nGROUP BY 1, 2\nORDER BY 1;",
           "refId": "A"
         }
       ],
@@ -1618,7 +1618,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT DISTINCT ON (n.node_id)\n  n.node_id AS \"Nodo\",\n  n.centro_educativo AS \"Centro\",\n  t.time AS \"Último envío\",\n  t.pm2_5 AS \"PM2.5 (µg/m³)\",\n  t.pm10_0 AS \"PM10 (µg/m³)\",\n  t.no2_ppm AS \"NO₂ (ppm)\",\n  t.co_ppm AS \"CO (ppm)\",\n  t.voc_index AS \"VOC Index\",\n  t.temperatura AS \"Temp (°C)\",\n  t.humedad AS \"Humedad (%)\",\n  t.ruido_db AS \"Ruido (dB)\",\n  t.uv_index AS \"UV\"\nFROM nodos n\nLEFT JOIN telemetria t ON t.node_id = n.node_id\nWHERE n.node_id IN (${node_id:singlequote})\nORDER BY n.node_id, t.time DESC;",
+          "rawSql": "SELECT DISTINCT ON (n.node_id)\n  n.node_id AS \"Nodo\",\n  n.centro_educativo AS \"Centro\",\n  t.ts AS \"Último envío\",\n  t.pm2_5 AS \"PM2.5 (µg/m³)\",\n  t.pm10_0 AS \"PM10 (µg/m³)\",\n  t.no2_ppm AS \"NO₂ (ppm)\",\n  t.co_ppm AS \"CO (ppm)\",\n  t.voc_index AS \"VOC Index\",\n  t.temperatura AS \"Temp (°C)\",\n  t.humedad AS \"Humedad (%)\",\n  t.ruido_db AS \"Ruido (dB)\",\n  t.uv_index AS \"UV\"\nFROM nodos n\nLEFT JOIN telemetria t ON t.node_id = n.node_id\nWHERE n.node_id IN (${node_id:singlequote})\nORDER BY n.node_id, t.ts DESC;",
           "refId": "A"
         }
       ],
