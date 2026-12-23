@@ -263,6 +263,15 @@ cat <<EOF > /etc/cron.d/sigma-sync-certs
 EOF
 chmod 644 /etc/cron.d/sigma-sync-certs
 
+# Envío a la web pública: genera la clave la primera vez y programa el envío
+chmod +x "${BASE_DIR}/scripts/envio_web.sh"
+if [[ ! -s /etc/sigma-web.curl ]]; then
+  WEB_TOKEN="$(openssl rand -hex 32)"
+  install -m 600 /dev/null /etc/sigma-web.curl
+  printf 'header = "Authorization: Bearer %s"\n' "$WEB_TOKEN" > /etc/sigma-web.curl
+fi
+"${BASE_DIR}/scripts/envio_web.sh" --instalar
+
 # 8. Devolver propiedad del repositorio al usuario que invocó sudo (preservando UID 1883 de Mosquitto)
 if [[ -n "${SUDO_USER:-}" && "${SUDO_USER}" != "root" ]]; then
   chown -R "${SUDO_USER}:${SUDO_USER}" "$BASE_DIR"
@@ -288,6 +297,7 @@ echo "  Broker MQTTS  : ${SIGMA_DOMAIN}:8883 (TLS 1.2+)"
 echo "  CA Raíz ESP32 : ${BASE_DIR}/mosquitto/certs/ca.crt"
 echo "  Credenciales  : ${BASE_DIR}/credenciales_nodos.txt"
 echo "  Dashboards    : ${GF_DASH_COUNT} archivo(s) en ${GF_DASH_DIR}"
+echo "  Clave web     : $(sed -n 's/.*Bearer \(.*\)"$/\1/p' /etc/sigma-web.curl)  (SIGMA_TOKEN en AWS)"
 echo "============================================================"
 docker compose ps
 sudo cat .env
